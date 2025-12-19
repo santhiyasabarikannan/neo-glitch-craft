@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Cyberpunk Dark Theme - Space/Tech Aesthetic */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 7%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Cyan Electric Primary */
+    --primary: 190 95% 55%;
+    --primary-foreground: 240 10% 3.9%;
+    --primary-glow: 190 95% 65%;
+
+    /* Purple Secondary */
+    --secondary: 280 85% 60%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-glow: 280 85% 70%;
+
+    /* Pink/Magenta Accent */
+    --accent: 330 85% 60%;
+    --accent-foreground: 0 0% 98%;
+    --accent-glow: 330 85% 70%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 18%;
+    --input: 240 10% 15%;
+    --ring: 190 95% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(190 95% 55%), hsl(280 85% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(280 85% 60%), hsl(330 85% 60%));
+    --gradient-glow: linear-gradient(135deg, hsl(190 95% 55% / 0.2), hsl(280 85% 60% / 0.2));
+    
+    /* Shadows & Glows */
+    --shadow-neon-cyan: 0 0 30px hsl(190 95% 55% / 0.5);
+    --shadow-neon-purple: 0 0 30px hsl(280 85% 60% / 0.5);
+    --shadow-neon-pink: 0 0 30px hsl(330 85% 60% / 0.5);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+    font-weight: 700;
+  }
+
+  /* Glassmorphism Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Neon Glow Text */
+  .neon-text-cyan {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 10px hsl(var(--primary-glow) / 0.8),
+                 0 0 20px hsl(var(--primary-glow) / 0.6),
+                 0 0 30px hsl(var(--primary-glow) / 0.4);
+  }
+
+  .neon-text-purple {
+    color: hsl(var(--secondary));
+    text-shadow: 0 0 10px hsl(var(--secondary-glow) / 0.8),
+                 0 0 20px hsl(var(--secondary-glow) / 0.6),
+                 0 0 30px hsl(var(--secondary-glow) / 0.4);
+  }
+
+  .neon-text-pink {
+    color: hsl(var(--accent));
+    text-shadow: 0 0 10px hsl(var(--accent-glow) / 0.8),
+                 0 0 20px hsl(var(--accent-glow) / 0.6),
+                 0 0 30px hsl(var(--accent-glow) / 0.4);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--secondary)));
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(var(--primary-glow)), hsl(var(--secondary-glow)));
+  }
+
+  /* Profile Image Glow Animation */
+  @keyframes profile-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.5),
+                  0 0 40px hsl(var(--primary) / 0.3),
+                  0 0 60px hsl(var(--primary) / 0.1);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(var(--secondary) / 0.6),
+                  0 0 60px hsl(var(--secondary) / 0.4),
+                  0 0 90px hsl(var(--secondary) / 0.2);
+    }
+  }
+
+  .profile-glow {
+    animation: profile-glow 4s ease-in-out infinite;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
